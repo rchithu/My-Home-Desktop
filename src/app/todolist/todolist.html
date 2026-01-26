@@ -1,0 +1,91 @@
+<div class="container border-info mt-5 ">
+    <div class="row border-danger justify-content-center">
+        <div class="col-md-6  border-black">
+
+            <div class="card shadow">
+                <div class="card-header bg-info test-white text-center">
+                    <div class="d-flex justify-content-center">
+                        <h2 class="app-title text-center ">
+                            <i class="fas fa-check"></i> Todo App
+                        </h2>
+                        <button type="button" class="btn btn-link" (click)="openSidePanel() ">My TodoList</button>
+                    </div>
+
+                </div>
+                <div class="card-body">
+                    <div class="input-group mb-3 border-black">
+                        <input type="text" class="form-control" [(ngModel)]="todoObj.title">
+                        <button class="btn btn-success btn-sm me-1" type="button" (click)="onSave()" >
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <ul class="list-group justify-content-md-center">
+                        <li class="list-group-item  d-flex justify-content-between align-items-center ">
+                            <div>
+                                <input type="checkbox" class="form-check-input me-1">
+                                <span>{{todoObj.title}}</span>
+                            </div>
+                            <div>
+                                <button class="btn btn-warning btn-sm me-1" (click)="updateTodo(todoObj)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-danger btn-sm " (click)="deleteTodo(todoObj.id)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+        </div>
+      @if (isSidePanel){
+
+     
+        <div class="col-md-6  border-black">
+            <div class="card shadow">
+                <div class="card-header bg-info test-white text-center d-flex justify-content-between">
+                    <h2 class="app-title text-center ">
+                            My TodoList
+                        </h2>
+                        <button type="button" class="btn btn-close " (click)="isSidePanel =!isSidePanel " ></button>
+                </div>
+                <div class="card-body">
+                    <table class ="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID </th>
+                                <th>Title</th>
+                                <th>Status</th>
+                                
+                            </tr>
+                            </thead>
+                            <tbody>
+                                @for (todo of todoList; track todo.id) {
+                                <tr>
+                                    <td>{{ todo.id }}</td>
+                                    <td>{{ todo.title }}</td>
+                                    <td>
+                                        <span class="badge" [class]="todo.status ? 'bg-success' : 'bg-secondary'">
+                                            {{ todo.status ? 'Done' : 'Pending' }}
+                                        </span>
+                                    </td>
+                                    </tr>
+                                    }
+                            </tbody>
+                    </table>
+
+                </div>
+
+        </div>
+
+        </div>
+
+    
+ }
+
+    </div>
+</div>

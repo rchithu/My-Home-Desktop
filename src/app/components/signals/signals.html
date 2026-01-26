@@ -1,0 +1,30 @@
+<div class="row">
+
+<div class="col-3">
+
+    <table class="table-bordered">
+        <td>
+            <tr>
+                <td>
+                    courseName= {{courseName()}}
+                </td>
+                 <td>
+                    courseName= {{rollnum()}}
+                </td>
+                 <td>
+                    courseName= {{stuObj().name}}{{stuObj().age}}
+                </td>
+                <td>
+                    strArray= {{strArray()}}
+                </td>
+                <td>
+                    <button class="btn btn-info" type="button" (click)="changeCourse()">ChangeCourse</button>
+                </td>
+            </tr>
+        </td>
+    </table>
+</div>
+
+</div>
+
+<p>signals works!</p>
