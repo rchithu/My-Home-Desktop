@@ -1,0 +1,129 @@
+<nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand">Logo</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbarz">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mynavbarz">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="/admin">Admin</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="/employee">Employee Mgt</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="/feestracking">Fees Tracking</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Rxjs</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/rxjsbasic">RxjsBasic</a> </li>
+            <li><a class="dropdown-item" routerLink="/rxjssubject">RxjsSubject</a></li>
+            <li><a class="dropdown-item" routerLink="/rxjsforkjoin">RxjsForkjoin</a></li>
+          </ul>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link text-light" routerLink="/localstorage" routerLinkActive="active">LocalStorage</a>
+
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-light" routerLink="/sample" routerLinkActive="active">Sample</a>
+
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/groceryapp">Grocery App</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/todolist">Todolist</a>
+        </li>
+      </ul>
+
+      <form class="d-flex">
+        <select id="Role" (change)="onRoleChanges($event)">
+          <option value="Admin">Admin</option>
+          <option value="SuperAdmin">Super Admin</option>
+          <option value="Guest">Guest</option>
+        </select>
+
+        <!--  reactive form <select class="form-select" [formControl]="roleControl"></select> -->
+
+        <!-- <select class="form-select"
+                [(ngModel)]="selectedRole"
+                (ngModelChange)="onRoleChange($event)">
+        
+          <option value="Admin">Admin</option>
+          <option value="SuperAdmin">SuperAdmin</option>
+          <option value="Guest">Guest</option>
+        
+        </select> -->
+        @if (loggedUser === ''){
+        <button class="btn btn-primary" routerLink="/apilogin" type="button">Api Login</button>
+
+        }
+        @else{
+        <button type="button" class="btn btn-warning" (click)="onLogoff()"> LogOff </button>
+        <button type="button" class="btn btn-info "> {{loggedUser}} </button>
+
+        }
+
+
+      </form>
+
+    </div>
+  </div>
+</nav>
+
+
+<div class="content">
+  <router-outlet></router-outlet>
+</div>
+
+
+<!--  
+
+
+  <div class="sidebar bg-dark text-white p-3">
+    <h4 class="text-center mb-4">My App</h4>
+
+    <ul class="nav nav-pills flex-column">
+      <li class="nav-item">
+        <a class="nav-link text-light" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+        
+      
+      </li><li class="nav-item">
+        <a class="nav-link text-light" routerLink="/department" routerLinkActive ="active">Department</a>
+        
+      </li>
+
+   <li class="nav-item">
+        <a class="nav-link text-light" routerLink="/employee" routerLinkActive ="active">Employee</a>
+        
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-light" routerLink="/leave" routerLinkActive ="active">Leave</a>
+        
+      </li>
+       <li class="nav-item">
+        <a class="nav-link text-light" routerLink="/feestracking" routerLinkActive ="active">Fees Tracking</a>
+        
+      </li>
+  <li class="nav-item">
+        <a class="nav-link text-light" routerLink="/sample" routerLinkActive ="active">Sample</a>
+        
+      </li>
+
+      <li class="nav-item mt-3">
+        <a class="btn text-danger" (click)="onLogout()">Logout</a>
+      </li>
+    </ul>
+
+    
+  </div>
+
+
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+   -->

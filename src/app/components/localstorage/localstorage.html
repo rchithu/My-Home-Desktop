@@ -1,0 +1,122 @@
+<div class="row">
+  <div class="col-8">
+    <div class="card">
+      <div class="card-header bg-primary">
+        <h4>Employee List</h4>
+      </div>
+      <div class="card-body">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Sr.No</th>
+              <th>Name</th>
+              <th>City</th>
+              <th>State</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+              
+              <tr *ngFor="let emp of employeeList;let i =index">
+             <td>{{i+1}}</td>
+             <td>{{emp.name}}</td>
+             <td>{{emp.city}}</td>
+             <td>{{emp.state}}</td>
+             <td>{{emp.email}}</td>
+             <td>{{emp.phone}}</td>
+             <td>{{emp.address}}</td>
+             <td class="text-center">
+              <button class="btn btn-info mx-3" type="button" (click)="onEdit(emp)">Edit</button>
+               <button class="btn btn-danger " type="button" (click)= "onDelete(emp.empId)">Delete</button></td>
+            </tr>
+
+          
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-4">
+    <div class="card">
+      <div class="card-header bg-primary">
+        New Employee
+      </div>
+      <div class="card-body">
+         <form [formGroup]="employeeForm">
+          <div class="row">
+         
+               <div class="col-6">
+              <label for="empName">Name</label>
+              <input type="text" id="empName" formControlName="name" class="form-control">
+              <div class="text-danger">
+                @if (employeeForm.controls['name'].touched) {
+                @if (employeeForm.controls['name'].errors?.['required']) {
+                <span>Name is required</span>
+                }
+                }
+              </div>
+
+
+
+
+              </div>
+              <div class="col-6">
+                <label for="empCity">City</label>
+                <input type="text" id="empCity" formControlName="city" class="form-control">
+              </div>
+              <div class="col-6">
+                <label for="empState">State</label>
+                <input type="text" id="empState" formControlName="state" class="form-control">
+              </div>
+              <div class="col-6">
+                <label for="empEmail">Email</label>
+                <input type="text" id="empEmail" formControlName="email" class="form-control">
+            
+              </div>
+              <div class="col-6">
+                <label for="empPhone">Phone</label>
+                <input type="text" id="empPhone" formControlName="phone" class="form-control">
+              </div>
+              <div class="col-6">
+                <label for="empAddress">Address</label>
+                <textarea type="text" id="empAddress" formControlName="address" class="form-control"></textarea>
+              </div>
+              <div class="col-6">
+                <label for="empPincode">Pincode</label>
+                <input type="text" id="empPincode" formControlName="pincode" class="form-control">
+                <div class="text-danger">
+                  @if (employeeForm.controls['pincode'].touched) {
+                  @if (employeeForm.controls['pincode'].errors?.['required']) {
+                  <span>pincode is required</span>
+                  }
+                   @if (employeeForm.controls['name'].errors?.['minlength']) {
+                  <span>Min len 6 characters</span>
+                  }
+                  }
+                </div>
+              </div>
+              <div class="row py-3 ">
+                <div class="col-6 text-center">
+                  <button class="btn btn-secondary" type="button" >Reset</button>
+                  </div>
+                  <div class="col-6 text-center">
+                  <button class="btn btn-info" [disabled]="employeeForm.invalid" type="button" (click)="isEditList ? onUpdate() : onSave()">
+                    {{ isEditList ? 'Update' : 'Save' }}
+                  </button>
+
+
+
+                  <!-- <button class="btn btn-info" (click)="OnSave()" type="button">Save</button> -->
+                </div>
+              </div>
+          
+         </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  

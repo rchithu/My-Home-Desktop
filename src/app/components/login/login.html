@@ -1,0 +1,112 @@
+
+
+<div class="container bg-light ">
+  <div class="card auth-card shadow rounded-2">
+
+    <!-- Header -->
+    <div class="auth-header text-white rounded-2 text-center">
+      <h4 class="mb-0">User Login</h4>
+      <small>Welcome back</small>
+    </div>
+
+    <div class="card-body rounded-2">
+
+      <!-- Only one visible tab (Login) -->
+      <ul class="nav nav-pills mb-3 justify-content-center">
+        <li class="nav-item">
+          <button class="nav-link active"  style="background-color: var(--bs-indigo); color:white;"
+                  data-bs-toggle="pill"
+                  data-bs-target="#loginTab"
+                  type="button" (click)="onLogin()">
+            Login
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+
+        <!-- Login -->
+        <div class="tab-pane fade show active" id="loginTab">
+
+          <form>
+
+            <div class="mb-3">
+              <label>Email</label>
+              <input type="email" name="userName" [(ngModel)]= "loginObj.emailId" class="form-control" placeholder="Enter email">
+            </div>
+
+            <div class="mb-2">
+              <label>Password</label>
+              <input type="password" name="password" [(ngModel)]= "loginObj.password" class="form-control" placeholder="Enter password">
+            </div>
+
+            <!-- Forgot + Signup links -->
+            <div class="d-flex justify-content-between mb-3">
+              <a href="#" class="text-decoration-none small" style="color: var(--bs-indigo);">
+                Forgot password?
+              </a>
+
+              <!-- Signup link -->
+              <a href="#"
+                 class="text-decoration-none small" style="color: var(--bs-indigo);"
+                 data-bs-toggle="pill"
+                 data-bs-target="#signupTab">
+                 Create account
+              </a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100"  style="background-color: var(--bs-indigo); color:white;" (click)="onLogin()">
+              Login
+            </button>
+
+          </form>
+        </div>
+
+        <!-- Signup -->
+        <div class="tab-pane fade" id="signupTab">
+
+          <form>
+
+            <div class="mb-3">
+              <label>Full Name</label>
+              <input type="text" class="form-control" placeholder="Enter name">
+            </div>
+
+            <div class="mb-3">
+              <label>Email</label>
+              <input type="email" class="form-control" placeholder="Enter email">
+            </div>
+
+            <div class="mb-3">
+              <label>Password</label>
+              <input type="password" class="form-control" placeholder="Create password">
+            </div>
+
+            <div class="mb-3">
+              <label>Confirm Password</label>
+              <input type="password" class="form-control" placeholder="Confirm password">
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+              Sign up
+            </button>
+
+            <!-- Back to login link -->
+            <div class="text-center mt-3">
+              <a href="#"
+                 class="text-decoration-none small"
+                 data-bs-toggle="pill"
+                 data-bs-target="#loginTab">
+                 Back to login
+              </a>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+

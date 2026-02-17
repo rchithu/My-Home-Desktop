@@ -1,0 +1,51 @@
+
+.parent{
+  background:#f5f7fb;
+}
+
+.navbar{
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.page-card{
+  border:none;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+/* tabs style similar to screenshot */
+.nav-tabs .nav-link{
+  border:0;
+  color:#6c757d;
+  font-weight:500;
+}
+
+.nav-tabs .nav-link.active{
+  background:#5b7cff;
+  color:#fff;
+  border-radius:8px;
+}
+
+/* table head */
+.table thead{
+  background:#212529;
+  color:#fff;
+}
+
+.action-btn{
+  width:34px;
+  height:34px;
+  padding:0;
+  border-radius:8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.leave-modal{
+  border-radius:14px;
+}
+.leave-modal .form-control,
+.leave-modal .form-select{
+  border-radius:10px;
+}

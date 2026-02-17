@@ -1,0 +1,8 @@
+{
+   "_comment": "Proxy for local development",
+  "/api": {
+    "target": "https://freeapi.miniprojectideas.com",
+    "secure": true,
+    "changeOrigin": true
+  }
+}

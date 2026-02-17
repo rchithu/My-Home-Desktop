@@ -1,0 +1,172 @@
+
+
+<!-- ================= Top bar ================= -->
+<nav class="navbar navbar-light bg-white px-3">
+  <button class="btn btn-outline-primary">
+    ☰
+  </button>
+
+  <span class="ms-3 fw-semibold">Dashboard</span>
+
+  <div class="ms-auto dropdown">
+    <a class="btn btn-outline-secondary dropdown-toggle"
+       data-bs-toggle="dropdown">
+      Admin User
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li><a class="dropdown-item">Profile</a></li>
+      <li><a class="dropdown-item">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container-fluid mt-4 px-4 .parent">
+
+  <!-- ================= Stats cards ================= -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+      <div class="card stat-card border-blue">
+        <div class="stat-title text-primary">TOTAL EMPLOYEES</div>
+        <div class="stat-value">156</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card stat-card border-green">
+        <div class="stat-title text-success">ACTIVE LEAVES</div>
+        <div class="stat-value">23</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card stat-card border-sky">
+        <div class="stat-title text-info">PENDING APPROVALS</div>
+        <div class="stat-value">8</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card stat-card border-yellow">
+        <div class="stat-title text-warning">THIS MONTH</div>
+        <div class="stat-value">45</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= main row ================= -->
+  <div class="row g-4">
+
+    <!-- ======= Recent applications ======= -->
+    <div class="col-lg-8">
+
+      <div class="card panel-card">
+        <div class="card-body">
+
+          <h6 class="fw-bold text-primary mb-3">
+            Recent Leave Applications
+          </h6>
+
+          <div class="table-responsive">
+            <table class="table table-borderless">
+
+              <thead class="text-muted border-bottom">
+                <tr>
+                  <th>EMPLOYEE</th>
+                  <th>LEAVE TYPE</th>
+                  <th>DURATION</th>
+                  <th>STATUS</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>John Doe</td>
+                  <td>Sick Leave</td>
+                  <td>2 days</td>
+                  <td>
+                    <span class="badge bg-warning text-dark">Pending</span>
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-success">Approve</button>
+                    <button class="btn btn-sm btn-danger">Reject</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Jane Smith</td>
+                  <td>Annual Leave</td>
+                  <td>5 days</td>
+                  <td>
+                    <span class="badge bg-success">Approved</span>
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-info text-white">View</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Mike Johnson</td>
+                  <td>Personal Leave</td>
+                  <td>1 day</td>
+                  <td>
+                    <span class="badge bg-warning text-dark">Pending</span>
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-success">Approve</button>
+                    <button class="btn btn-sm btn-danger">Reject</button>
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======= Quick actions ======= -->
+    <div class="col-lg-4">
+
+      <div class="card panel-card">
+        <div class="card-body">
+
+          <h6 class="fw-bold text-primary mb-3">
+            Quick Actions
+          </h6>
+
+          <div class="d-grid gap-3">
+
+            <button class="btn btn-primary">
+              Add New Employee
+            </button>
+
+            <button class="btn btn-success">
+              New Leave Request
+            </button>
+
+            <button class="btn btn-info text-white">
+              Export Reports
+            </button>
+
+            <button class="btn btn-warning text-dark">
+              System Settings
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+

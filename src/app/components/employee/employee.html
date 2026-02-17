@@ -1,0 +1,173 @@
+
+<!-- ================= Top bar ================= -->
+<nav class="navbar navbar-light bg-white px-3 .parent">
+  <button class="btn btn-outline-primary">
+    ☰
+  </button>
+
+  <div class="ms-auto dropdown">
+    <a class="btn btn-outline-secondary dropdown-toggle"
+       data-bs-toggle="dropdown">
+      Admin User
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li><a class="dropdown-item">Profile</a></li>
+      <li><a class="dropdown-item">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= Page Header ================= -->
+<div class="container-fluid px-4 mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Employee Management</h4>
+    <button class="btn btn-primary" (click)="openempForm()">
+      + Add Employee
+    </button>
+  </div>
+
+  <!-- ================= Employee List ================= -->
+  <div class="card page-card">
+
+    <div class="card-body">
+
+      <h6 class="text-primary mb-3">Employee List</h6>
+
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>NAME</th>
+              <th>EMAIL</th>
+              <th>CONTACT</th>
+              <th>DEPARTMENT</th>
+              <th>ROLE</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+           
+              @for (item of employeeList; track item.employeeId; let i = $index) {
+            <tr>
+              <td>{{$index+1}}</td>
+              <td>{{item.employeeName}}</td>
+              <td>{{item.emailId}}</td>
+              <td>{{item.contactNo}}</td>
+              <td>{{item.deptId}}</td>
+            
+              <td>{{item.role}}</td>
+              <td>
+                <button class="btn btn-info text-white action-btn">👁</button>
+                <button class="btn btn-warning action-btn" (click)="editEmployee(item)">✎</button>
+                <button class="btn btn-danger action-btn" (click)="deleteEmployee(item.employeeId)">🗑</button>
+              </td>
+            </tr>
+          }
+            
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= Employee Form (Modal) ================= -->
+
+<div class="modal " #empForm tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">{{ isEditMode ? 'Update Employee' : 'Add Employee' }}</h5>
+        <button class="btn-close" (click)="closeempForm()"></button>
+      </div>
+
+      <div class="modal-body">
+
+         <app-employee-form
+          [employeeObj]="employeeObj"
+          [isEditMode]="isEditMode"
+          (save)="onSaveEmployee($event)"
+          (close)="closeempForm()">
+
+          <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeempForm()">Cancel</button>
+        <button class="btn btn-primary" >Save</button>
+      </div>
+        </app-employee-form>
+
+        <!-- <form>
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label" for="fullName">Full Name</label>
+              <input type="text" [(ngModel)] = "employeeObj.employeeName" name= "employeeName" id="fullName" class="form-control">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="email">Email</label>
+              <input type="email" [(ngModel)] = "employeeObj.emailId" name= "emailId" id="emailId" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="password">Password</label>
+              <input type="password" [(ngModel)] = "employeeObj.password" name= "password" id="password" class="form-control">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for ="contact">Contact</label>
+              <input type="text" class="form-control" [(ngModel)] = "employeeObj.contactNo" name= "contactNo" id="contact">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="department">Department</label>
+              <select class="form-select" [(ngModel)] = "employeeObj.deptId" name= "deptId" id="department">
+                 @for (item of deptList$ | async; track item.deptId) {
+                <option [value] = "item.deptId">{{item.deptName}}</option>
+               
+                 }
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="gender">Gender</label>
+              <select class="form-select" [(ngModel)] = "employeeObj.gender" name= "gender" id="gender">
+                <option>Male</option>
+                <option>Female</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="role">Role</label>
+                <select class="form-select" [(ngModel)] = "employeeObj.role" name= "role" id="role">
+                 
+                <option >Hr</option>
+                <option >Employee</option>
+                
+              </select>
+            </div>
+
+          </div>
+
+        </form> -->
+
+      </div>
+
+      <!-- <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeempForm()">Cancel</button>
+        <button class="btn btn-primary" >Save</button>
+      </div> -->
+
+    </div>
+  </div>
+</div>
+

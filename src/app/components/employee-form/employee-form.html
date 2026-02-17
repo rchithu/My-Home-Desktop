@@ -1,0 +1,93 @@
+
+    <form>
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label" for="fullName">Full Name</label>
+              <input type="text" [(ngModel)] = "employeeObj.employeeName" name= "employeeName" id="fullName" class="form-control">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="email">Email</label>
+              <input type="email" [(ngModel)] = "employeeObj.emailId" name= "emailId" id="emailId" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="password">Password</label>
+              <input type="password" [(ngModel)] = "employeeObj.password" name= "password" id="password" class="form-control">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for ="contact">Contact</label>
+              <input type="text" class="form-control" [(ngModel)] = "employeeObj.contactNo" name= "contactNo" id="contact">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="department">Department</label>
+              <select class="form-select" [(ngModel)] = "employeeObj.deptId" name= "deptId" id="department">
+                 @for (item of deptList$ | async; track item.deptId) {
+                <option [value] = "item.deptId">{{item.deptName}}</option>
+               
+                 }
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="gender">Gender</label>
+              <select class="form-select" [(ngModel)] = "employeeObj.gender" name= "gender" id="gender">
+                <option>Male</option>
+                <option>Female</option>
+              </select>
+            </div>
+               <div class="col-md-6">
+              <label class="form-label" for="department">Department</label>
+              <select class="form-select" name= "department" (change)=getDesignation($event) id="department">
+                 @for (item of deptList1() ; track item.departmentId) {
+                <option [value] = "item.departmentId">{{item.departmentName}}</option>
+               
+                 }
+              </select>
+            </div>
+             <div class="col-md-6">
+              <label class="form-label" for="designation">Designation</label>
+              <select class="form-select" name= "designation" id="designation">
+                 @for (item of desgList1(); track item.designationId) {
+                <option [value] = "item.designationId">{{item.designationName}}</option>
+               
+                 }
+              </select>
+            </div>
+
+            <div class="row">
+              <div class="col-6">
+                <input type="file" (change)="upload($event)">
+
+              </div>
+              <div class="col-6">
+                <img src="" alt="">
+
+              </div>
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label" for="role">Role</label>
+                <select class="form-select" [(ngModel)] = "employeeObj.role" name= "role" id="role">
+                 
+                <option >Hr</option>
+                <option >Employee</option>
+                
+              </select>
+            </div>
+         
+             <div class="col-md-6 " >
+              <button class="btn btn-secondary m-3" (click)="closeempForm()">Cancel</button>
+            <button class="btn btn-primary" (click)="onSaveEmployee()" >{{ isEditMode ? 'Update' : 'Save' }}</button>
+          </div>
+
+          </div >
+         
+           
+
+        </form>
+
+     

@@ -8,6 +8,7 @@ interface todoModel{
     id: number;
     title: string;
     status: boolean;
+    isEdit: boolean;
 }
 
 
@@ -20,18 +21,46 @@ interface todoModel{
 })
 export class Todolist implements OnInit {
 
-  isSidePanel : boolean = false;
+ isSidePanel : boolean = false;
+isEditAction:boolean = false;
   apiUrl = 'https://jsonplaceholder.typicode.com/users/1/todos';
   postapiUrl='https://jsonplaceholder.typicode.com/users/1/posts';
+
   todoObj : todoModel ={
 
     id:0,
     title:"",
-    status:false
+    status:false,
+    isEdit:false
   };
-  todoList: todoModel[] = [];
 
-   localStorageData: todoModel[] = [];
+  oldObj:any;
+  apiLst: todoModel[] = [];
+  todoList: todoModel[] = [];
+  datafromLS: todoModel[] = [];
+  isDone:boolean =false;
+  editIndex: number | null = null;
+  checkboxIndex : number | null = null;
+
+ enableEdit(item : todoModel) {
+  this.oldObj = JSON.stringify(item);
+
+    this.datafromLS.forEach(element =>{
+        element.isEdit=false;
+
+      });
+ item.isEdit = true;
+//  const oldStr = JSON.stringify(item);
+//  const newstr = JSON.parse(oldStr);
+//  this.oldObj= newstr;
+
+}
+cancel(item : todoModel){
+  const old = JSON.parse(this.oldObj);
+  item.isEdit = false;
+  item.title= old.title;
+  item.status=old.status;
+}
 
   constructor(private http : HttpClient){}
 
@@ -49,35 +78,40 @@ export class Todolist implements OnInit {
 }
 
 loadtodoList(){
+ 
 
-  const localData = this.getTodosFromLS();
+  const localData = JSON.parse(localStorage.getItem('todos') || '[]');
+  this.datafromLS= localData;
 
-  if(localData.length > 0)
-    {
-
-    this.todoList = localData;
-     }
-  else{
+  
       this.http.get<todoModel[]>(this.apiUrl).subscribe({
       next : (result:any) =>{
           // debugger;
-         this.todoList=result.slice(0, 10);
-         this.saveTodosToLS(this.todoList);
-         console.log(this.todoList);
+         this.apiLst=result.slice(0, 10);
+         this.apiLst.forEach(element =>{
+          element['isEdit']=false;
+
+         });
+         this.todoList = [...this.datafromLS, ...this.apiLst];
+        
+        console.log('ApiList:', this.todoList);
+        console.log('LocalList:', this.datafromLS);
       },
       error:(error:any)=>{
-        debugger;
+      
         console.log(error.error.message);
       }
         });
 
-      }
+      
  
   }
 
     // LOAD FROM LOCAL STORAGE
 getTodosFromLS() : todoModel[]{
-return JSON.parse(localStorage.getItem('todos') || '[]');
+  return JSON.parse(localStorage.getItem('todos') || '[]');
+
+ 
 }
 
 saveTodosToLS(todos: todoModel[]) {
@@ -87,21 +121,25 @@ saveTodosToLS(todos: todoModel[]) {
 
 
 onSave(){
+ 
+      // d: Date.now();
 
-  debugger
+  //  this.todoObj.id = this.apiLst.length + Math.floor(Math.random() * 100);
+       this.todoObj.id = Date.now() + Math.floor(Math.random() * 100);
+       
+      //  this.todoList.length +
+      //    d.getHours() * 3600 +
+      //   d.getMinutes() * 60 +
+      //     d.getSeconds();
+
+  
   if (!this.todoObj.title.trim()) return;
  
   this.http.post<todoModel[]>(this.postapiUrl,this.todoObj).subscribe({
       next : (response:any) =>{
         if (response.status === 201) {
-
-          const d = new Date();
-       this.todoObj.id =
-         d.getHours() * 3600 +
-        d.getMinutes() * 60 +
-          d.getSeconds();
+         
         
-          this.resetForm();
         alert('Todo added successfully');
       }},
       error:(error:any)=>{
@@ -116,34 +154,68 @@ onSave(){
         console.log(error.error.message);
       }
       });
-      debugger;
-      this.todoList.unshift(this.todoObj);
-        this.saveTodosToLS(this.todoList);
+      
+      const newTodo = { ...this.todoObj };
+       this.datafromLS.unshift(newTodo);
+        this.saveTodosToLS(this.datafromLS);
+         this.todoList = [...this.datafromLS, ...this.apiLst];
+          this.todoObj = { id: 0, title: '', status: false,isEdit:false };
+
+        
+        console.log(this.datafromLS);
         
 
 
 }
-updateTodo(todo: todoModel) {
-  debugger;
-  this.http.put(`${this.apiUrl}/${todo.id}`, todo)
-    .subscribe(() => {
-      const index = this.todoList.findIndex(t => t.id === todo.id);
-      this.todoList[index] = todo;
-      this.saveTodosToLS(this.todoList);
-    });
+
+onAdd(){
+
+const emptyObj ={
+
+    id:Date.now() + Math.floor(Math.random() * 100),
+    title:"",
+    status:false,
+    isEdit:true
+  };
+  this.datafromLS.unshift(emptyObj);
+
+}
+updateTodo(todo: todoModel,id : number,i:number) {
+  
+  // this.isEditAction = true;
+  //this.http.put(`${this.apiUrl}/${todo.id}`, todo)
+   // .subscribe(() => {
+
+    
+      todo.isEdit=false;
+      const index = this.datafromLS.findIndex(t => t.id === id);
+      this.datafromLS[index] = todo;
+      this.saveTodosToLS(this.datafromLS);
+      //this.editIndex= null;
+     // this.checkboxIndex=null;
+    // this.disablecheck(i);
+    //   this.isEditAction= !this.isEditAction;
+   // });
+}
+
+toggle(){
+
+  this.isEditAction=true;
 }
 
 deleteTodo(id: number) {
-  debugger;
-  this.http.delete(`${this.apiUrl}/${id}`)
-    .subscribe(() => {
+  
+ // this.http.delete(`${this.apiUrl}/${id}`)
+  //  .subscribe(() => {
+      this.datafromLS = this.datafromLS.filter(t => t.id !== id);
       this.todoList = this.todoList.filter(t => t.id !== id);
-      this.saveTodosToLS(this.todoList);
-    });
+      this.saveTodosToLS(this.datafromLS);
+   // });
 }
 
 resetForm(){
   this.todoObj.title='';
 }
+
 
 }

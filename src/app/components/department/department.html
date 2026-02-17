@@ -1,0 +1,74 @@
+
+    <div class="row">
+      <div class="col-8">
+        <button class="btn btn-info" (click)="isListView = !isListView">{{ isListView ? 'New' :'List'}}</button>
+      </div>
+    </div>
+
+    <div *ngIf="isListView" class="row justify-content-center align-items-center h-100">
+      <div class="col-8">
+        <table class="table table-borded">
+          <thead>
+            <tr>
+              <th>S.No</th>
+              <th>DeptName</th>
+              <th>CreatedDate</th>
+              <th>Actions</th>
+
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let dept of deptList;let sr = index">
+              <td>{{sr+1}}</td>
+              <td>{{dept.deptName}}</td>
+              <td>{{dept.createdDate}}</td>
+
+              <td>
+                <button class="btn btn-info" (click)="editDepartment(dept)" type="button">Edit</button>
+                <button class="btn btn-danger" (click)="deleteDepartment(dept.deptId)" type="button">Delete</button>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div *ngIf="!isListView" class="row justify-content-center align-items-center h-100">
+      <div class="col-4 col-lg-9 col-xl-7">
+        <div class="card shadow-2-strong card-registration" style="border-radius: 15px;">
+          <div class="card-body p-4 p-md-5">
+            <h3 class="mb-4 pb-2 pb-md-0 mb-md-5">Department Registration Form</h3>
+            <form>
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div data-mdb-input-init class="form-outline">
+                    <input [(ngModel)]="deptObj.deptName" name="deptName" type="text" id="deptName"
+                      class="form-control form-control-lg" />
+                    <label class="form-label h6" for="deptName">Department Name</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4 pb-2">
+
+                  <div class="form-outline">
+                    <input [(ngModel)]="deptObj.createdDate" name="Date" type="date" id="createdDate"
+                      class="form-control form-control-lg" />
+                    <label class="form-label" for="createdDate">CreatedDate</label>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="mt-4 pt-2">
+                <button data-mdb-ripple-init class="btn btn-primary btn-lg" (click)="createDepartment()"
+                  type="button">{{ isEditView ? 'Update' :'Submit'}}</button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
